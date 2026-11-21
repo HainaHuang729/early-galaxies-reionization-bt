@@ -1,0 +1,140 @@
+{
+  "manuscript": "manuscript_prd.tex",
+  "updated": "2026-11-21",
+  "redrawn_dir": "redrawn_20261121",
+  "archive_20261117_dir": "archive_20261117",
+  "figures": [
+    {
+      "figure_number": "Fig. 1",
+      "latex_label": "f:lf",
+      "pdf_filename": "fig1_lf.pdf",
+      "redrawn_stem": "prd_fig1_lf",
+      "width_mm": 86,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
+        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
+        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
+      ]
+    },
+    {
+      "figure_number": "Fig. 2",
+      "latex_label": "f:attribution",
+      "pdf_filename": "fig2_attribution.pdf",
+      "redrawn_stem": "prd_fig_a2_attribution",
+      "width_mm": 168,
+      "generator_script": "redrawn_20261121/draw_blocker_figures.py",
+      "source_data_files": [
+        "review_blockers_20261121/a2_grid.csv",
+        "review_blockers_20261121/a2_results.json"
+      ]
+    },
+    {
+      "figure_number": "Fig. 3",
+      "latex_label": "f:sfrd",
+      "pdf_filename": "fig3_sfrd.pdf",
+      "redrawn_stem": "prd_fig2_sfrd",
+      "width_mm": 86,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
+        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
+        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
+      ]
+    },
+    {
+      "figure_number": "Fig. 4",
+      "latex_label": "f:posterior",
+      "pdf_filename": "fig4_corner8.pdf",
+      "redrawn_stem": "prd_fig4a_corner8",
+      "width_mm": 168,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "predictions.npz"
+      ]
+    },
+    {
+      "figure_number": "Fig. 5",
+      "latex_label": "f:predictions",
+      "pdf_filename": "fig5_observables.pdf",
+      "redrawn_stem": "prd_fig4b_observables",
+      "width_mm": 86,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "predictions.npz"
+      ]
+    },
+    {
+      "figure_number": "Fig. 6",
+      "latex_label": "f:obs",
+      "pdf_filename": "fig6_corner6.pdf",
+      "redrawn_stem": "prd_fig8_corner6",
+      "width_mm": 168,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "fig5_100k_data/lf.h5",
+        "fig5_100k_data/lf_tau_direct_100k.h5",
+        "fig5_100k_data/joint.h5",
+        "fig5_100k_data/predictions_direct_100k.npz",
+        "fig5_100k_data/fig5_direct_100k_results.json"
+      ]
+    },
+    {
+      "figure_number": "Fig. 7",
+      "latex_label": "f:flares",
+      "pdf_filename": "fig7_flares.pdf",
+      "redrawn_stem": "prd_fig5_flares",
+      "width_mm": 86,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "predictions.npz",
+        "flares_uvlf.dat"
+      ]
+    },
+    {
+      "figure_number": "Fig. 8",
+      "latex_label": "f:emissivity",
+      "pdf_filename": "fig8_emissivity.pdf",
+      "redrawn_stem": "prd_fig7_emissivity",
+      "width_mm": 86,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "predictions.npz"
+      ]
+    },
+    {
+      "figure_number": "Fig. A1",
+      "latex_label": "f:validation",
+      "pdf_filename": "figA1_validation.pdf",
+      "redrawn_stem": "prd_fig_a3_validation",
+      "width_mm": 150,
+      "generator_script": "redrawn_20261121/draw_blocker_figures.py",
+      "source_data_files": [
+        "review_blockers_20261121/a3_summary.json",
+        "joint_sampling_validation.json"
+      ]
+    },
+    {
+      "figure_number": "Fig. B1",
+      "latex_label": "f:evolution",
+      "pdf_filename": "figB1_evolution.pdf",
+      "redrawn_stem": "prd_fig3_evolution",
+      "width_mm": 150,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "ps_validation_case.npz"
+      ]
+    },
+    {
+      "figure_number": "Fig. B2",
+      "latex_label": "f:ic",
+      "pdf_filename": "figB2_ic.pdf",
+      "redrawn_stem": "prd_fig6_ic",
+      "width_mm": 150,
+      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
+      "source_data_files": [
+        "ps_validation_case.npz"
+      ]
+    }
+  ]
+}

@@ -40,7 +40,7 @@
 \title{\manuscripttitle}
 \author{Haina Huang}
 \affiliation{Department of Physics, The Chinese University of Hong Kong, Shatin, Hong Kong, China}
-\date{November 21, 2026}
+\date{November 22, 2026}
 \begin{abstract}
 High-redshift galaxy counts trace dark matter halo abundance, but the inferred
 mapping from halo mass $M_h$ to ultraviolet magnitude $M_{\rm UV}$ can shift
@@ -56,17 +56,18 @@ efficiently star-forming halos: across a $10\times10$ grid in $(k_p,m_s)$,
 including 19 strongly excluded ($\ln\mathcal{L}<-100$) at fixed PL galaxy
 parameters, while breaks at $k_p\gtrsim10\,h\,\mathrm{Mpc}^{-1}$ sit above the
 $k\sim5$--$10\,h\,\mathrm{Mpc}^{-1}$ scales probed by observed galaxies.
-Fixed-spectrum fits that match the data still diverge by 1.22 to 1.51 times
-the PL star-formation rate density at $z=10$ once integrated to
-$M_{\rm UV}=-13$. Varying spectrum and galaxy parameters jointly yields broad,
-prior-sensitive marginals whose $k_p$ sample median shifts from 4.81 to
-$14.69\,h\,\mathrm{Mpc}^{-1}$ upon reweighting from a log-uniform to a uniform
-prior; a free-spectrum six-parameter LF-only control shows that adding $\tau$
-and $x_{\rm HI}(5.9)$ with free ionizing escape does not narrow these spectrum
-intervals. At fixed $(k_p,m_s)=(10\,h\,\mathrm{Mpc}^{-1},2.5)$, adding $\tau$
-and $x_{\rm HI}(5.9)$ directly narrows the 95\% interval of
-$\log_{10}f_{{\rm esc},10}$ by 42.6\% (from 2.85 to 1.64 dex), with all
-interval endpoints reproduced within $0.035\,$dex across independent runs.
+For the data-compatible $(k_p,m_s)=(3\,h\,\mathrm{Mpc}^{-1},2)$ fit, integrating
+down to $M_{\rm UV}=-17$ versus $M_{\rm UV}=-13$ raises the $z=10$
+star-formation rate density from 1.22 to 1.51 times the PL reference. Varying
+spectrum and galaxy parameters jointly yields broad, prior-sensitive marginals
+whose $k_p$ sample median shifts from 4.81 to $14.69\,h\,\mathrm{Mpc}^{-1}$
+upon reweighting from a log-uniform to a uniform prior; a free-spectrum
+six-parameter LF-only control shows that adding $\tau$ and $x_{\rm HI}(5.9)$
+with free ionizing escape does not narrow these spectrum intervals. At fixed
+$(k_p,m_s)=(10\,h\,\mathrm{Mpc}^{-1},2.5)$, adding $\tau$ and $x_{\rm HI}(5.9)$
+directly narrows the 95\% interval of $\log_{10}f_{{\rm esc},10}$ by 42.6\%
+(from 2.85 to 1.64 dex), with all interval endpoints reproduced within
+$0.036\,$dex across independent runs.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -214,12 +215,17 @@ This magnitude selection retains 15, 5, 4, 5, and 5 data points at $z=6$, 7, 8,
 we adopt the mean of the reported upper and lower uncertainties, and for three
 faint $z=6$ bins whose symmetric lower error reaches $\phi-1\sigma\le0$ the
 Gaussian likelihood in $\phi$ remains well defined while figures display the
-lower limits with downward arrows.
+lower limits with downward arrows; these three bins carry large fractional
+uncertainties near $M_{\rm turn}$ and do not drive the spectrum-degeneracy
+conclusions.
 
 The joint log likelihood sums the UV LF, optical-depth, and late neutral-fraction
 terms: $\ln\mathcal{L}=\ln\mathcal{L}_{\rm LF}+\ln\mathcal{L}_\tau+\ln\mathcal{L}_{x_{\rm HI}}$.
 For $\tau$ we use a split-normal Gaussian likelihood matching the \textit{Planck}
-TT,TE,EE+lowE measurement $\tau=0.0544^{+0.0070}_{-0.0081}$ \cite{Planck2018}.
+TT,TE,EE+lowE measurement $\tau=0.0544^{+0.0070}_{-0.0081}$ \cite{Planck2018};
+retaining the \textit{Planck} 2015 cosmological background for direct parity with
+Park et al.\ \cite{park} introduces only sub-percent parameter shifts that are
+negligible relative to the astrophysical degeneracies explored below.
 For the end of reionization we implement the McGreer et al.\ \cite{McGreer2015}
 Ly$\alpha$/Ly$\beta$ dark-pixel constraint as a one-sided Gaussian penalty,
 \begin{equation}
@@ -236,10 +242,12 @@ we vary the four star-formation parameters $(\eta_\star,t_\star,\alpha_\star,M_{
 separately on a $10\times10$ grid in $(k_p,m_s)$ via direct LF optimization
 and inspect seven BT benchmarks alongside PL. The Fig.~\ref{f:lf} and
 Fig.~\ref{f:sfrd} curves use the highest-LF-likelihood MCMC draws at PL,
-$(1,2.5)$, $(3,2)$, and $(10,2.5)$.
+$(1,2.5)$, $(3,2)$, and $(10,2.5)$, which agree with the direct 4D optima to
+$<0.4\%$ in the $z=10$ SFRD ratio.
 \item \emph{Joint 8D spectrum + galaxy fits.} Varying $(k_p,m_s)$ jointly with
 six galaxy parameters (fixing $L_{X<2\,\mathrm{keV}}/\mathrm{SFR}=10^{40.5}\,\mathrm{erg\,s}^{-1}\,(M_\odot\,\mathrm{yr}^{-1})^{-1}$
-and $E_0=500\,\mathrm{eV}$), we run four 64-walker ensembles of 50,000 steps
+and $E_0=500\,\mathrm{eV}$, which have minor impact on $\tau$ and $x_{\rm HI}(5.9)$
+since UV photons dominate global reionization), we run four 64-walker ensembles of 50,000 steps
 under a log-uniform prior in $k_p\in[1,30]\,h\,\mathrm{Mpc}^{-1}$ and uniform
 prior in $m_s\in[0.5,4]$ ($6.40\times10^6$ pooled second-half draws), plus
 four 32-walker ensembles of 39,400--40,000 steps directly under a uniform prior
@@ -382,8 +390,8 @@ fixed, BT $(10,2.5)$ suffers only a minor shift ($\ln\mathcal{L}_{\rm LF,fixed}=
 and $(20,2.5)$ and $(30,2.5)$ are already indistinguishable from PL before any
 refitting ($\ln\mathcal{L}_{\rm LF,fixed}=-13.265$ and $-13.261$). Conversely,
 fixed-galaxy BT models with $k_p<10\,h\,\mathrm{Mpc}^{-1}$ drastically
-overproduce small halos and early ionizing photons ($\tau_{\rm fixed}=0.21$ and
-$0.48$ at Park fiducial parameters for $(3,2)$ and $(1,2.5)$).
+overproduce small halos and early ionizing photons (\textsc{BTemu}-emulated
+$\tau_{\rm fixed}=0.21$ and $0.48$ at Park fiducial parameters for $(3,2)$ and $(1,2.5)$).
 
 Second, at low and intermediate break scales ($k_p\lesssim5\,h\,\mathrm{Mpc}^{-1}$),
 refitting the four galaxy parameters absorbs nearly all of this excess by
@@ -480,10 +488,10 @@ evaluated from the full pooled second-half chains.}
 \begin{tabular}{lcccc}
 Model / Prior & $k_p\,(h\,\mathrm{Mpc}^{-1})$ & $\Delta k_p$ & $m_s$ & $\Delta m_s$ \\
 \hline
-Log-unif.\ prior & $[1.09,27.55]$ & $26.46$ & $[0.59,3.91]$ & $3.32$ \\
+Log-unif.\ prior & $[1.09,27.55]$ & $26.47$ & $[0.59,3.91]$ & $3.33$ \\
 LF-only 6D, log-u. & $[1.09,26.39]$ & $25.30$ & $[0.73,3.72]$ & $3.00$ \\
 Joint 8D, log-u. & $[1.11,27.33]$ & $26.22$ & $[0.66,3.76]$ & $3.10$ \\
-Uniform prior & $[1.73,29.28]$ & $27.55$ & $[0.59,3.91]$ & $3.32$ \\
+Uniform prior & $[1.73,29.28]$ & $27.55$ & $[0.59,3.91]$ & $3.33$ \\
 LF-only 6D, rewt. & $[1.51,29.14]$ & $27.63$ & $[0.62,3.87]$ & $3.25$ \\
 Joint 8D, rewt. & $[1.73,29.25]$ & $27.53$ & $[0.60,3.87]$ & $3.27$ \\
 Joint 8D, direct & $[1.76,29.29]$ & $27.53$ & $[0.60,3.89]$ & $3.29$ \\
@@ -548,7 +556,8 @@ at $z=5.9$, $0.06$).}
 summaries from direct 100,000-point \textsc{BTemu} chains and independent
 3,000-step reruns. Primary $\tau$ 95\% intervals and $x_{\rm HI}(7)$ medians
 use 256 draws per chain; $\log_{10}f_{{\rm esc},10}$ quantiles, 50-step tail ESS,
-and cross-chain split $\widehat R$ use the full second halves.}
+and cross-chain split $\widehat R$ (for $\log_{10}f_{{\rm esc},10}$; full
+six-parameter ranges are given in the text) use the full second halves.}
 \label{t:escape}
 \begin{ruledtabular}
 \begin{tabular}{lccccccc}
@@ -579,18 +588,23 @@ more ionized intergalactic medium ($0.70\to0.58\to0.33$).
 
 Independent over-dispersed 3,000-step chains confirm initialization stability:
 every lower and upper 95\% endpoint of $\log_{10}f_{{\rm esc},10}$ agrees
-within $0.035\,$dex (widths $2.86$, $2.34$, and $1.60\,$dex), cross-chain
-rank-folded split $\widehat R$ for $\log_{10}f_{{\rm esc},10}$ is $1.076$,
-$1.033$, and $1.062$, and 50-step batch-means minimum endpoint ESS values in
-the primary chains are $1,071$, $2,217$, and $1,485$ ($740$--$1,721$,
-$1,737$--$3,195$, and $801$--$2,571$ over $25$--$100$ steps).
+within $0.036\,$dex (widths $2.86$, $2.34$, and $1.60\,$dex), and 50-step
+batch-means minimum endpoint ESS values in the primary chains are $1,071$,
+$2,217$, and $1,485$ ($740$--$1,721$, $1,737$--$3,195$, and $801$--$2,571$ over
+$25$--$100$ steps). Cross-chain rank-folded split $\widehat R$ for
+$\log_{10}f_{{\rm esc},10}$ is $1.076$, $1.033$, and $1.062$; across all six
+sampled coordinates, $\widehat R$ spans $1.076$--$1.351$ for \texttt{LF} (max
+$M_{\rm turn}$), $1.033$--$1.257$ for \texttt{LF+}$\tau$ (max
+$\alpha_{\rm esc}$), and $1.038$--$1.134$ for \texttt{LF+}$\tau$\texttt{+}$x_{\rm HI}$
+(max $\eta_\star$), while all six 95\% intervals remain stable across the
+independent starts.
 
 \subsection{Bright-end LF and escaped ionizing emissivity}
 We test the joint 8D posterior outside the fitted magnitude window against
 tabulated FLARES V galaxy densities at $z=10$ \cite{flares} (Fig.~\ref{f:flares}).
 Using the Table 1 central values converted from $\mathrm{dex}^{-1}$ to
 $\mathrm{mag}^{-1}$, the FLARES densities at $M_{\rm UV}=-21.87$ and $-22.87$
-fall $1.11\,$dex ($1.1114\,$dex) and $0.73\,$dex ($0.7322\,$dex) below our
+fall $1.11\,$dex and $0.73\,$dex below our
 extrapolated dust-free median. Because FLARES includes dust attenuation
 \cite{flares} while our LF mapping omits dust and AGN suppression brightward of
 $M_{\rm UV}=-20$, these positive model offsets reflect both the unmodeled
@@ -649,12 +663,15 @@ early-reionization solutions and $x_{\rm HI}(5.9)$ removes the lowest-$f_{{\rm e
 tail, raising the lower 95\% bound by $1.14\,$dex. Once $(f_{{\rm esc},10},\alpha_{\rm esc})$
 are marginalized alongside $(k_p,m_s)$, however, the free-spectrum 6D LF-only vs
 8D joint comparison demonstrates that two sky-averaged reionization summaries do
-not narrow the broken-spectrum parameter intervals. Together with the A2
-grid decomposition---galaxy-model absorption at $k_p\lesssim5\,h\,\mathrm{Mpc}^{-1}$,
-halo-scale insensitivity above $k_p\simeq10\,h\,\mathrm{Mpc}^{-1}$, and the
-intrinsic collapse of Eq.~\eqref{eq:linear_power} as $m_s\to n_s$---this
-explains why current UV LFs and global reionization histories alone leave
-$(k_p,m_s)$ prior-dominated.
+not narrow the broken-spectrum parameter intervals. Together with the $10\times10$
+grid attribution in Sec.~\ref{sec:lfresults} (Fig.~\ref{f:attribution})---galaxy-model
+absorption at $k_p\lesssim5\,h\,\mathrm{Mpc}^{-1}$, halo-scale insensitivity
+above $k_p\simeq10\,h\,\mathrm{Mpc}^{-1}$, and the intrinsic collapse of
+Eq.~\eqref{eq:linear_power} as $m_s\to n_s$---this explains why current UV LFs
+and global reionization histories alone leave $(k_p,m_s)$ prior-dominated. We
+test $k_p\lesssim3\,h\,\mathrm{Mpc}^{-1}$ models here to isolate the UV LF
+and global reionization degeneracy even where external Ly$\alpha$-forest data
+\cite{Chabanier2019} already restrict small-scale linear power.
 
 Breaking this degeneracy requires observables that resolve spatial scales and
 redshift timing independently of global photon budgets. Cosmic-dawn and
@@ -683,12 +700,20 @@ direct-simulation validation confirms sub-0.16 log-likelihood accuracy across
 the active joint posteriors.
 
 \section*{Data availability}
-The manuscript package contains all PDF figures, \texttt{figure\_manifest.json}
-mapping every panel to its generator script and underlying data, the 34-point
-LF and FLARES tables, fixed-spectrum attribution grids and benchmark tables,
-direct-100k and independent-start Fig.~\ref{f:obs} chains, LF-only 6D control
-summaries, 8D tail-ESS diagnostics, and all 56 posterior direct-simulation
-validation summaries.
+The manuscript package (\url{https://github.com/HainaHuang729/early-galaxies-reionization-bt};
+companion emulator code at \url{https://github.com/HainaHuang729/BTemu}) contains
+all PDF figures, \texttt{figure\_manifest.json} mapping every panel to its
+generator script and underlying data, the 34-point LF and FLARES tables,
+fixed-spectrum attribution grids and benchmark tables, direct-100k and
+independent-start Fig.~\ref{f:obs} chains, LF-only 6D control summaries, 8D
+tail-ESS diagnostics, and all 56 posterior direct-simulation validation
+summaries.
+
+\begin{acknowledgments}
+We thank the Central High Performance Computing (CHPC) cluster at The Chinese
+University of Hong Kong for providing the computational resources used in this
+work.
+\end{acknowledgments}
 
 \clearpage
 \onecolumngrid
@@ -698,13 +723,13 @@ validation summaries.
 \renewcommand{\theHfigure}{appendixA.\arabic{figure}}
 \section{Posterior direct-simulation validation}\label{app:validation}
 Because prior-box validation over-represents sharp transitions far from
-posterior support, we ran 56 full \textsc{21cmFAST} simulations
-(\texttt{N\_THREADS=16}, $250\,\mathrm{Mpc}$ boxes, $512^3/128^3$ grids,
-31-point $z=5$--35 $\tau$ integral) across 32 unique posterior points: 28 from
-the 8D joint chain, 20 from the fixed-spectrum joint chain, and 8 from the
-fixed-spectrum \texttt{LF+}$\tau$ chain (stratified across bulk, narrow bands
-around $x_{\rm HI}(5.9)=0.06$, and the low-$f_{\rm esc}$ tail, with 8 points
-spanning four ICs each). Table~\ref{t:validation} and Fig.~\ref{f:validation}
+posterior support, we ran 56 full \textsc{21cmFAST} simulations (\texttt{N\_THREADS=16},
+$250\,\mathrm{Mpc}$ boxes, $512^3/128^3$ grids, 31-point $z=5$--35 $\tau$
+integral)---28 from the 8D joint chain, 20 from the fixed-spectrum joint chain,
+and 8 from the fixed-spectrum \texttt{LF+}$\tau$ chain---across 32 unique
+posterior points (16, 8, and 8, respectively, stratified across bulk, narrow
+bands around $x_{\rm HI}(5.9)=0.06$, and the low-$f_{\rm esc}$ tail, with four
+points in each joint group simulated across four ICs). Table~\ref{t:validation} and Fig.~\ref{f:validation}
 summarize the residuals (emulator minus simulation). Across active joint runs,
 $|\Delta\ln\mathcal{L}_{\rm reion}|$ stays within $q_{90}=0.056$ ($\max=0.153$)
 for 8D and $q_{90}=0.026$ ($\max=0.042$) for fixed-spectrum joint ($>20\times$

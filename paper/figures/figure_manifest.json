@@ -12,9 +12,9 @@
       "width_mm": 86,
       "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
       "source_data_files": [
-        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
-        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
-        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
       ]
     },
     {
@@ -37,8 +37,8 @@
       "width_mm": 168,
       "generator_script": "redrawn_20261121/draw_21cmtb_figures.py",
       "source_data_files": [
-        "../../21cmTB/web_data/lf_main_comparison/index.json",
-        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp*_ms*.json"
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/index.json",
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp*_ms*.json"
       ]
     },
     {
@@ -49,9 +49,9 @@
       "width_mm": 86,
       "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
       "source_data_files": [
-        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
-        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
-        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
+        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
       ]
     },
     {
@@ -122,9 +122,9 @@
       "width_mm": 168,
       "generator_script": "redrawn_20261121/draw_21cmtb_figures.py",
       "source_data_files": [
-        "../../21cm-viewer-3d/atlas-data/index.json",
-        "../../21cm-viewer-3d/atlas-data/runs/*.json",
-        "../../21cm-viewer-3d/atlas-data/pl/*.json"
+        "../../21cm-reionization-3d/atlas-data/index.json",
+        "../../21cm-reionization-3d/atlas-data/runs/*.json",
+        "../../21cm-reionization-3d/atlas-data/pl/*.json"
       ]
     },
     {

@@ -3,7 +3,7 @@
 **Track A (Astrophysical Inference Manuscript, APS / Physical Review D)**  
 Author: Haina Huang (Department of Physics, The Chinese University of Hong Kong)
 
-This repository contains the standalone Track A physics manuscript, all 11 publication-audited PDF figures, figure-generation scripts, and validation receipts. The neural reionization emulator and 21-cm power-spectrum methods paper (**Track B**) is maintained separately in [`HainaHuang729/BTemu`](https://github.com/HainaHuang729/BTemu).
+This repository contains the standalone Track A physics manuscript, all 11 publication-audited PDF figures, figure-generation scripts, and validation receipts. The neural reionization emulator and 21-cm power-spectrum methods paper (**Track B**) is maintained separately in [`HainaHuang729/21cm-reionization-emulator`](https://github.com/HainaHuang729/21cm-reionization-emulator).
 
 ## Repository Layout
 
@@ -23,4 +23,4 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript_prd.tex
 
 - **Track A GitHub (this repo)**: `https://github.com/HainaHuang729/early-galaxies-reionization-bt`
 - **Track A Overleaf**: `https://www.overleaf.com/project/65bb0b5b88b6a217ce396530`
-- **Track B Emulator & Methods Repo**: `https://github.com/HainaHuang729/BTemu`
+- **Track B Emulator & Methods Repo**: `https://github.com/HainaHuang729/21cm-reionization-emulator`

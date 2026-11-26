@@ -1,7 +1,7 @@
 """Draw two new Track A PRD figures integrating 21cmTB LF compensation & 55-run 21-cm atlas.
 
 Outputs into OUT_DIR (for QA audit via qa_audit_all.py) and relies only on read-only
-local JSON assets in 21cmTB/web_data/lf_main_comparison and 21cm-viewer-3d/atlas-data.
+local JSON assets in 21cm-cosmic-dawn-atlas/web_data/lf_main_comparison and 21cm-reionization-3d/atlas-data.
 """
 from __future__ import annotations
 
@@ -40,16 +40,16 @@ OUT_DIR = Path(__file__).resolve().parent
 
 
 def _find_workspace_root(start: Path) -> Path:
-    """Locate parent workspace containing 21cmTB/ and 21cm-viewer-3d/."""
+    """Locate parent workspace containing 21cm-cosmic-dawn-atlas/ and 21cm-reionization-3d/."""
     for cand in (start, *start.parents):
-        if (cand / "21cmTB" / "web_data").is_dir() and (cand / "21cm-viewer-3d" / "atlas-data").is_dir():
+        if (cand / "21cm-cosmic-dawn-atlas" / "web_data").is_dir() and (cand / "21cm-reionization-3d" / "atlas-data").is_dir():
             return cand
-    raise FileNotFoundError(f"Cannot locate 21cmTB & 21cm-viewer-3d workspace root from {start}")
+    raise FileNotFoundError(f"Cannot locate 21cm-cosmic-dawn-atlas & 21cm-reionization-3d workspace root from {start}")
 
 
 ROOT = _find_workspace_root(OUT_DIR)
-LF_DIR = ROOT / "21cmTB" / "web_data" / "lf_main_comparison"
-ATLAS_DIR = ROOT / "21cm-viewer-3d" / "atlas-data"
+LF_DIR = ROOT / "21cm-cosmic-dawn-atlas" / "web_data" / "lf_main_comparison"
+ATLAS_DIR = ROOT / "21cm-reionization-3d" / "atlas-data"
 
 KP_COLOR_MAP = {
     1.0: AMBER,

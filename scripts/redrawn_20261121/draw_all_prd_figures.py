@@ -59,7 +59,7 @@ from style_prd import (
 OUT_DIR = Path(__file__).resolve().parent
 PRD_DIR = OUT_DIR.parent
 REPO_DIR = PRD_DIR.parents[1]
-LF_COMPARISON_DIR = REPO_DIR / "21cmTB/web_data/lf_main_comparison"
+LF_COMPARISON_DIR = REPO_DIR / "21cm-cosmic-dawn-atlas/web_data/lf_main_comparison"
 FIG5_100K_DIR = PRD_DIR / "fig5_100k_data"
 
 LF_CASES = (

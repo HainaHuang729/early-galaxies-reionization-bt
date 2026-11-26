@@ -1,6 +1,6 @@
 {
   "manuscript": "manuscript_prd.tex",
-  "updated": "2026-11-21",
+  "updated": "2026-11-26",
   "redrawn_dir": "redrawn_20261121",
   "archive_20261117_dir": "archive_20261117",
   "figures": [
@@ -31,6 +31,18 @@
     },
     {
       "figure_number": "Fig. 3",
+      "latex_label": "f:lfcomp",
+      "pdf_filename": "fig_lf_compensation.pdf",
+      "redrawn_stem": "prd_fig_lf_comp",
+      "width_mm": 168,
+      "generator_script": "redrawn_20261121/draw_21cmtb_figures.py",
+      "source_data_files": [
+        "../../21cmTB/web_data/lf_main_comparison/index.json",
+        "../../21cmTB/web_data/lf_main_comparison/lf_corner_kp*_ms*.json"
+      ]
+    },
+    {
+      "figure_number": "Fig. 4",
       "latex_label": "f:sfrd",
       "pdf_filename": "fig3_sfrd.pdf",
       "redrawn_stem": "prd_fig2_sfrd",
@@ -43,7 +55,7 @@
       ]
     },
     {
-      "figure_number": "Fig. 4",
+      "figure_number": "Fig. 5",
       "latex_label": "f:posterior",
       "pdf_filename": "fig4_corner8.pdf",
       "redrawn_stem": "prd_fig4a_corner8",
@@ -54,7 +66,7 @@
       ]
     },
     {
-      "figure_number": "Fig. 5",
+      "figure_number": "Fig. 6",
       "latex_label": "f:predictions",
       "pdf_filename": "fig5_observables.pdf",
       "redrawn_stem": "prd_fig4b_observables",
@@ -65,7 +77,7 @@
       ]
     },
     {
-      "figure_number": "Fig. 6",
+      "figure_number": "Fig. 7",
       "latex_label": "f:obs",
       "pdf_filename": "fig6_corner6.pdf",
       "redrawn_stem": "prd_fig8_corner6",
@@ -80,7 +92,7 @@
       ]
     },
     {
-      "figure_number": "Fig. 7",
+      "figure_number": "Fig. 8",
       "latex_label": "f:flares",
       "pdf_filename": "fig7_flares.pdf",
       "redrawn_stem": "prd_fig5_flares",
@@ -92,7 +104,7 @@
       ]
     },
     {
-      "figure_number": "Fig. 8",
+      "figure_number": "Fig. 9",
       "latex_label": "f:emissivity",
       "pdf_filename": "fig8_emissivity.pdf",
       "redrawn_stem": "prd_fig7_emissivity",
@@ -100,6 +112,19 @@
       "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
       "source_data_files": [
         "predictions.npz"
+      ]
+    },
+    {
+      "figure_number": "Fig. 10",
+      "latex_label": "f:atlas",
+      "pdf_filename": "fig_21cm_atlas.pdf",
+      "redrawn_stem": "prd_fig_21cm_atlas",
+      "width_mm": 168,
+      "generator_script": "redrawn_20261121/draw_21cmtb_figures.py",
+      "source_data_files": [
+        "../../21cm-viewer-3d/atlas-data/index.json",
+        "../../21cm-viewer-3d/atlas-data/runs/*.json",
+        "../../21cm-viewer-3d/atlas-data/pl/*.json"
       ]
     },
     {

@@ -13,12 +13,14 @@ SKILL_SCRIPTS = Path("/Users/amadeus/.gemini/config/plugins/codex-skills/skills/
 FIGURES = (
     ("Fig. 1", "prd_fig1_lf", "PASS"),
     ("Fig. 2", "prd_fig_a2_attribution", "PASS"),
-    ("Fig. 3", "prd_fig2_sfrd", "PASS"),
-    ("Fig. 4", "prd_fig4a_corner8", "PASS"),
-    ("Fig. 5", "prd_fig4b_observables", "PASS"),
-    ("Fig. 6", "prd_fig8_corner6", "PASS"),
-    ("Fig. 7", "prd_fig5_flares", "PASS"),
-    ("Fig. 8", "prd_fig7_emissivity", "NOT APPLICABLE"),
+    ("Fig. 3", "prd_fig_lf_comp", "PASS"),
+    ("Fig. 4", "prd_fig2_sfrd", "PASS"),
+    ("Fig. 5", "prd_fig4a_corner8", "PASS"),
+    ("Fig. 6", "prd_fig4b_observables", "PASS"),
+    ("Fig. 7", "prd_fig8_corner6", "PASS"),
+    ("Fig. 8", "prd_fig5_flares", "PASS"),
+    ("Fig. 9", "prd_fig7_emissivity", "NOT APPLICABLE"),
+    ("Fig. 10", "prd_fig_21cm_atlas", "PASS"),
     ("Fig. A1", "prd_fig_a3_validation", "PASS"),
     ("Fig. B1", "prd_fig3_evolution", "PASS"),
     ("Fig. B2", "prd_fig6_ic", "PASS"),
@@ -46,7 +48,7 @@ def main() -> None:
     has_fitz = check_pymupdf_available()
     src_reports = {
         fn: run_json_tool([sys.executable, str(SKILL_SCRIPTS / "validate_figure.py"), str(OUT_DIR / fn), "--json"])
-        for fn in ("style_prd.py", "draw_all_prd_figures.py", "draw_blocker_figures.py")
+        for fn in ("style_prd.py", "draw_all_prd_figures.py", "draw_blocker_figures.py", "draw_21cmtb_figures.py")
     }
 
     fig_rows = []
@@ -77,7 +79,7 @@ def main() -> None:
         tick_labels = int(bbox.get("tick_label_count", 0))
         if stem == "prd_fig1_lf":
             min_expected_ticks = 18
-        elif stem in ("prd_fig_a2_attribution", "prd_fig_a3_validation"):
+        elif stem in ("prd_fig_a2_attribution", "prd_fig_a3_validation", "prd_fig_lf_comp", "prd_fig_21cm_atlas"):
             min_expected_ticks = 10
         else:
             min_expected_ticks = 1

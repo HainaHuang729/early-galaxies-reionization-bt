@@ -46,7 +46,7 @@ High-redshift galaxy counts trace dark matter halo abundance, but the inferred
 mapping from halo mass $M_h$ to ultraviolet magnitude $M_{\rm UV}$ can shift
 when small-scale matter power is enhanced, altering faint-end extrapolations. We
 combine \textsc{21cmFAST} with a continuous broken power-law matter spectrum
-and a neural-network reionization emulator (\textsc{BTemu}) to test sensitivity
+and a ten-parameter neural reionization emulator to test sensitivity
 to the break wavenumber $k_p$ and small-scale slope $m_s$ using UV luminosity
 functions (LFs) at $z=6$--10, \textit{Planck} Thomson optical depth $\tau$, and
 dark-pixel bounds on the $z=5.9$ neutral fraction $x_{\rm HI}$. Refitting four
@@ -196,11 +196,11 @@ Reionization training and validation histories are volume averages of coeval
 \textsc{21cmFAST} simulations in a $250\,\mathrm{Mpc}$ box with $512^3$ initial
 cells, $128^3$ ionization cells, and background parameters $\Omega_m=0.308$,
 $\Omega_b=0.0484$, and $h=0.678$, compiled with \texttt{N\_THREADS=16}. To
-accelerate likelihood evaluations during sampling, we trained the neural-network
-emulator \textsc{BTemu} on 100,000 simulations spanning two spectrum and eight
+accelerate likelihood evaluations during sampling, we trained a neural-network
+reionization emulator on 100,000 simulations spanning two spectrum and eight
 astrophysical parameters (earlier reionization emulators follow similar
 principles \cite{Breitman2024}). Each training point provides one simulation
-history generated with a random initial-condition (IC) seed. \textsc{BTemu}
+history generated with a random initial-condition (IC) seed. The history emulator
 averages five residual multilayer perceptrons trained on those histories and
 predicts the volume-averaged neutral fraction $x_{\rm HI}$ at $z=5.9$ and at the
 31 integer redshifts $z=5,6,\ldots,35$.
@@ -274,7 +274,7 @@ $(k_p,m_s)=(10\,h\,\mathrm{Mpc}^{-1},2.5)$, we vary the six galaxy parameters
 using \texttt{LF}, \texttt{LF+}$\tau$, and \texttt{LF+}$\tau$\texttt{+}$x_{\rm HI}$.
 Each primary chain uses 32 walkers run for 1,500, 3,000, and 3,000 steps,
 retaining the second halves (24,000, 48,000, and 48,000 draws). All three
-combinations are sampled directly with the 100,000-point \textsc{BTemu} model
+combinations are sampled directly with the 100,000-point history emulator
 (superseding earlier likelihood-ratio reweighting of a 65,536-point chain,
 which agreed within $0.030\,$dex on the $\log_{10}f_{{\rm esc},10}$ interval
 width). We also ran an independent over-dispersed 32-walker, 3,000-step chain
@@ -314,7 +314,7 @@ $m_s$ & $[0.5,4]$ & Uniform \\
 \end{table}
 
 On the 512 paired development validation histories drawn across the prior box,
-enlarging the \textsc{BTemu} training set from 65,536 to 100,000 points
+enlarging the history-emulator training set from 65,536 to 100,000 points
 reduces the RMSE from $6.99\times10^{-3}$ to $4.50\times10^{-3}$ in
 $x_{\rm HI}(5.9)$ and from $8.74\times10^{-4}$ to $6.72\times10^{-4}$ in
 $\tau$, lowering the 90th percentile of $|\Delta\ln\mathcal{L}_{\rm reion}|$
@@ -400,7 +400,7 @@ fixed, BT $(10,2.5)$ suffers only a minor shift ($\ln\mathcal{L}_{\rm LF,fixed}=
 and $(20,2.5)$ and $(30,2.5)$ are already indistinguishable from PL before any
 refitting ($\ln\mathcal{L}_{\rm LF,fixed}=-13.265$ and $-13.261$). Conversely,
 fixed-galaxy BT models with $k_p<10\,h\,\mathrm{Mpc}^{-1}$ drastically
-overproduce small halos and early ionizing photons (\textsc{BTemu}-emulated
+overproduce small halos and early ionizing photons (emulated
 $\tau_{\rm fixed}=0.21$ and $0.48$ at Park fiducial parameters for $(3,2)$ and $(1,2.5)$).
 
 Second, at low and intermediate break scales ($k_p\lesssim5\,h\,\mathrm{Mpc}^{-1}$),
@@ -580,7 +580,7 @@ to $0.73\,$dex upon extrapolating to $M_{\rm UV}=-14$.
 \figwide{fig6_corner6.pdf}
 {\textbf{Fixed-spectrum galaxy parameters by observational combination.} All
 chains fix $(k_p,m_s)=(10\,h\,\mathrm{Mpc}^{-1},2.5)$ and sample directly with
-the 100,000-point \textsc{BTemu} model for \texttt{LF} (dashed slate),
+the 100,000-point emulator for \texttt{LF} (dashed slate),
 \texttt{LF+}$\tau$ (dash-dotted orange), and \texttt{LF+}$\tau$\texttt{+}$x_{\rm HI}$
 (solid navy, with shaded 68\% and 95\% HPD contours in the off-diagonal panels
 and shaded credible bands on the diagonal). Top-right inset panels show
@@ -593,7 +593,7 @@ at $z=5.9$, $0.06$).}
 
 \begin{table*}[!tbp]
 \caption{Fixed-spectrum $(k_p=10\,h\,\mathrm{Mpc}^{-1},m_s=2.5)$ posterior
-summaries from direct 100,000-point \textsc{BTemu} chains and independent
+summaries from direct 100,000-point emulator chains and independent
 3,000-step reruns. Primary $\tau$ 95\% intervals and $x_{\rm HI}(7)$ medians
 use 256 draws per chain; $\log_{10}f_{{\rm esc},10}$ quantiles, 50-step tail ESS,
 and cross-chain split $\widehat R$ (for $\log_{10}f_{{\rm esc},10}$; full
@@ -775,7 +775,7 @@ halo bias, and IGM thermal history \cite{MunozDvorkin2020}, and HERA Phase I
 upper limits already constrain heated-IGM reionization histories \cite{HERA2023}.
 The full-box validation example in Appendix~\ref{app:ps} illustrates the scale
 and realization dependence that motivates dedicated 21-cm power-spectrum
-emulation in our companion \textsc{BTemu} methods study.
+emulation in our companion reionization-emulator methods study.
 
 \section{Conclusions}\label{sec:conclusion}
 We quantified how high-redshift UV LFs ($z=6$--10), \textit{Planck} optical
@@ -843,11 +843,11 @@ $1.84\times10^{-4}$ ($|\Delta\ln\mathcal{L}_\tau|\le0.059$), with $6/56$ IC runs
 \texttt{LF+}$\tau$, where $\ln\mathcal{L}_{x_{\rm HI}}$ is inactive and
 $\ln\mathcal{L}_\tau$ stays within $\le0.036$. Across all 8 four-IC sets, the
 IC-mean history likelihood differs from exact IC averaging by $\le0.0054$, and
-\textsc{BTemu} agrees with both to $\le0.033$ (Fig.~\ref{f:validation}b).
+the 100k emulator agrees with both to $\le0.033$ (Fig.~\ref{f:validation}b).
 
 \begin{table}[!ht]
 \caption{Stratified posterior direct-\textsc{21cmFAST} validation residuals for
-the 100,000-point \textsc{BTemu} model versus the 512-point prior-box
+the 100,000-point history emulator versus the 512-point prior-box
 development set (q95 listed where max is unavailable).}
 \label{t:validation}
 \begin{ruledtabular}
@@ -870,14 +870,14 @@ Prior-box dev set (512) & $+0.0001$ & $0.0045$ & $2.11$ & $6.72$ & $0.728$ & $3.
 \begin{figure}[!b]
   \centering
   \includegraphics[width=150mm]{figA1_validation.pdf}
-  \caption{\textbf{Posterior direct-simulation validation of \textsc{BTemu}.} \textbf{a},
+  \caption{\textbf{Posterior direct-simulation validation of the history emulator.} \textbf{a},
 Mean absolute error (slate circles), $q_{90}$ (navy diamonds), and maximum error
 (open orange squares; open orange triangle marks dev $q_{95}$) of
 $|\Delta\ln\mathcal{L}|$ vs.\ the prior-box dotted line ($q_{90}=1.18$).
 \textbf{b}, Four-IC stability across eight points relative to exact IC averaging
 $\ln\mathcal{L}_{\rm reion}^{\rm IC\text{-}avg}$, comparing single ICs (open
 circles), IC-mean history (orange crosses, $|\Delta|\le0.0054$), and
-\textsc{BTemu} (navy diamonds, $|\Delta|\le0.033$).}\label{f:validation}
+100k emulator predictions (navy diamonds, $|\Delta|\le0.033$).}\label{f:validation}
 \end{figure}
 
 \clearpage

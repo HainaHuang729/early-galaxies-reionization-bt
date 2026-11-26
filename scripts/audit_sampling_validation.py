@@ -131,7 +131,7 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     figure_dir = Path(__file__).resolve().parent
-    materials = root / "BTemu/paper/paper_materials"
+    materials = root / "21cm-reionization-emulator/paper/paper_materials"
     result = {
         "tail_probabilities": TAIL_PROBS,
         "fixed_spectrum": {

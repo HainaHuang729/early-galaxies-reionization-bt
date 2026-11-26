@@ -344,7 +344,7 @@ def draw_fig_a3_validation() -> dict[str, str]:
         handles=[
             Line2D([], [], ls="", marker="o", ms=3.5, mfc="white", mec=SLATE, mew=0.82, label="Single IC (4)"),
             Line2D([], [], ls="", marker="P", ms=4.4, mfc=AMBER, mec=AMBER, label="Mean history"),
-            Line2D([], [], ls="", marker="D", ms=3.6, mfc=NAVY, mec=NAVY, label="BTemu (100k)"),
+            Line2D([], [], ls="", marker="D", ms=3.6, mfc=NAVY, mec=NAVY, label="100k emulator"),
         ],
         loc="upper center",
         bbox_to_anchor=(0.835, 0.992),

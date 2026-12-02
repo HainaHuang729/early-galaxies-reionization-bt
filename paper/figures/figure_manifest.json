@@ -1,165 +1,20 @@
 {
-  "manuscript": "manuscript_prd.tex",
-  "updated": "2026-11-26",
-  "redrawn_dir": "redrawn_20261121",
-  "archive_20261117_dir": "archive_20261117",
-  "figures": [
-    {
-      "figure_number": "Fig. 1",
-      "latex_label": "f:lf",
-      "pdf_filename": "fig1_lf.pdf",
-      "redrawn_stem": "prd_fig1_lf",
-      "width_mm": 86,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
-      ]
-    },
-    {
-      "figure_number": "Fig. 2",
-      "latex_label": "f:attribution",
-      "pdf_filename": "fig2_attribution.pdf",
-      "redrawn_stem": "prd_fig_a2_attribution",
-      "width_mm": 168,
-      "generator_script": "redrawn_20261121/draw_blocker_figures.py",
-      "source_data_files": [
-        "review_blockers_20261121/a2_grid.csv",
-        "review_blockers_20261121/a2_results.json"
-      ]
-    },
-    {
-      "figure_number": "Fig. 3",
-      "latex_label": "f:lfcomp",
-      "pdf_filename": "fig_lf_compensation.pdf",
-      "redrawn_stem": "prd_fig_lf_comp",
-      "width_mm": 168,
-      "generator_script": "redrawn_20261121/draw_21cmtb_figures.py",
-      "source_data_files": [
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/index.json",
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp*_ms*.json"
-      ]
-    },
-    {
-      "figure_number": "Fig. 4",
-      "latex_label": "f:sfrd",
-      "pdf_filename": "fig3_sfrd.pdf",
-      "redrawn_stem": "prd_fig2_sfrd",
-      "width_mm": 86,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp3_ms2.json",
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp1_ms2.5.json",
-        "../../21cm-cosmic-dawn-atlas/web_data/lf_main_comparison/lf_corner_kp10_ms2.5.json"
-      ]
-    },
-    {
-      "figure_number": "Fig. 5",
-      "latex_label": "f:posterior",
-      "pdf_filename": "fig4_corner8.pdf",
-      "redrawn_stem": "prd_fig4a_corner8",
-      "width_mm": 168,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "predictions.npz"
-      ]
-    },
-    {
-      "figure_number": "Fig. 6",
-      "latex_label": "f:predictions",
-      "pdf_filename": "fig5_observables.pdf",
-      "redrawn_stem": "prd_fig4b_observables",
-      "width_mm": 86,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "predictions.npz"
-      ]
-    },
-    {
-      "figure_number": "Fig. 7",
-      "latex_label": "f:obs",
-      "pdf_filename": "fig6_corner6.pdf",
-      "redrawn_stem": "prd_fig8_corner6",
-      "width_mm": 168,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "fig5_100k_data/lf.h5",
-        "fig5_100k_data/lf_tau_direct_100k.h5",
-        "fig5_100k_data/joint.h5",
-        "fig5_100k_data/predictions_direct_100k.npz",
-        "fig5_100k_data/fig5_direct_100k_results.json"
-      ]
-    },
-    {
-      "figure_number": "Fig. 8",
-      "latex_label": "f:flares",
-      "pdf_filename": "fig7_flares.pdf",
-      "redrawn_stem": "prd_fig5_flares",
-      "width_mm": 86,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "predictions.npz",
-        "flares_uvlf.dat"
-      ]
-    },
-    {
-      "figure_number": "Fig. 9",
-      "latex_label": "f:emissivity",
-      "pdf_filename": "fig8_emissivity.pdf",
-      "redrawn_stem": "prd_fig7_emissivity",
-      "width_mm": 86,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "predictions.npz"
-      ]
-    },
-    {
-      "figure_number": "Fig. 10",
-      "latex_label": "f:atlas",
-      "pdf_filename": "fig_21cm_atlas.pdf",
-      "redrawn_stem": "prd_fig_21cm_atlas",
-      "width_mm": 168,
-      "generator_script": "redrawn_20261121/draw_21cmtb_figures.py",
-      "source_data_files": [
-        "../../21cm-reionization-3d/atlas-data/index.json",
-        "../../21cm-reionization-3d/atlas-data/runs/*.json",
-        "../../21cm-reionization-3d/atlas-data/pl/*.json"
-      ]
-    },
-    {
-      "figure_number": "Fig. A1",
-      "latex_label": "f:validation",
-      "pdf_filename": "figA1_validation.pdf",
-      "redrawn_stem": "prd_fig_a3_validation",
-      "width_mm": 150,
-      "generator_script": "redrawn_20261121/draw_blocker_figures.py",
-      "source_data_files": [
-        "review_blockers_20261121/a3_summary.json",
-        "joint_sampling_validation.json"
-      ]
-    },
-    {
-      "figure_number": "Fig. B1",
-      "latex_label": "f:evolution",
-      "pdf_filename": "figB1_evolution.pdf",
-      "redrawn_stem": "prd_fig3_evolution",
-      "width_mm": 150,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "ps_validation_case.npz"
-      ]
-    },
-    {
-      "figure_number": "Fig. B2",
-      "latex_label": "f:ic",
-      "pdf_filename": "figB2_ic.pdf",
-      "redrawn_stem": "prd_fig6_ic",
-      "width_mm": 150,
-      "generator_script": "redrawn_20261121/draw_all_prd_figures.py",
-      "source_data_files": [
-        "ps_validation_case.npz"
-      ]
-    }
-  ]
+  "updated": "2026-11-28",
+  "style_unified": true,
+  "palette": {
+    "PL": "#173a5e",
+    "BT(10,2.5)": "#1b7f6e",
+    "BT(3,2.0)": "#b95817",
+    "BT_extreme": "#b44332",
+    "prior": "#5c6873"
+  },
+  "figures": {
+    "fig1_emulation_validation.pdf": "d88b72042fe844f6eb5972f6db9b77ccea6829bc5360f53653826dd9039fc245",
+    "fig2_lf.pdf": "1da61d3e4afb6642f3bf0287c361aa2478ee268b2688812d385be0fdeff97d33",
+    "fig3_attribution.pdf": "ddfb92b16670c62e6483d5b6a99089dfdbb0b68ca0152e437b54a000a65be0eb",
+    "fig4_park_corner.pdf": "090780a0d02a82e2b2ece81b0ea6e459113ab27d338b5295a8f4b67a30bd3e77",
+    "fig5_atlas_5field_slices.pdf": "dd2071ce85935da81ca8d5d479d5e62c6118463439dc60ee6761df6fd6629fec",
+    "fig6_atlas_and_ps.pdf": "b9146dd6bf786137e8ad84f016ce8490c7f28cf6a57dc7de7d160e40fc0dc3ee",
+    "fig7_10d_kpms_and_pk.pdf": "0c8352ce011dfd22805c347cc2ad90a3a232121bbc33d3860491d87e62df72f4"
+  }
 }

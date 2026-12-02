@@ -1,27 +1,34 @@
-# Can Early Galaxies and Global Reionization Constrain Small-Scale Matter Power?
+# Constraining Small-Scale Matter Power with Early Galaxies, Reionization, and 21-cm Power Spectra
 
-**Track A (Astrophysical Inference Manuscript, APS / Physical Review D)**  
-Author: Haina Huang (Department of Physics, The Chinese University of Hong Kong)
+**Physical Review D Manuscript & 10D Emulation Codebase**  
+Authors: Haina Huang ([ORCID 0009-0004-4765-0358](https://orcid.org/0009-0004-4765-0358)), Tsang Keung Chan ([ORCID 0000-0003-2544-054X](https://orcid.org/0000-0003-2544-054X))  
+Department of Physics, The Chinese University of Hong Kong
 
-This repository contains the standalone Track A physics manuscript, all 13 publication-audited PDF figures, figure-generation scripts, and validation receipts. The neural reionization emulator and 21-cm power-spectrum methods paper (**Track B**) is maintained separately in [`HainaHuang729/21cm-reionization-emulator`](https://github.com/HainaHuang729/21cm-reionization-emulator).
+This repository unifies the physical inference analysis (`early-galaxies-reionization-bt`) and the ten-dimensional neural emulation codebase previously maintained in `21cm-reionization-emulator` (now archived). It accompanies our 13-page REVTeX4-2 (`aps,prd`) manuscript combining HST/JWST UV luminosity functions, global reionization bounds, a 55-run high-resolution ($768^3/256^3$) five-field cosmic-dawn atlas, and full 10D HERA-272 Bayesian forecasts across $k_p \in [1, 30]\,h\,\mathrm{Mpc}^{-1}$ and $m_s \in [0.5, 4.0]$.
 
 ## Repository Layout
 
-- `paper/manuscript_prd.tex`, `paper/manuscript_prd.bib`, `paper/manuscript_prd.pdf`: Compiled 16-page REVTeX4-2 (`aps,prd`) manuscript.
-- `paper/figures/`: All 13 audited PDF figures (`fig1_lf.pdf`–`fig8_emissivity.pdf`, `fig_lf_compensation.pdf`, `fig_21cm_atlas.pdf`, `figA1_validation.pdf`, `figB1_evolution.pdf`, `figB2_ic.pdf`) and [`figure_manifest.json`](paper/figures/figure_manifest.json).
-- `scripts/`: Figure plotting (`scripts/redrawn_20261121/` and legacy analysis helpers) and QA audit scripts (`qa_audit_all.py`).
-- `validation/`: Posterior-stratified direct-simulation audits (`a2`, `a3`, `a4`), 65k vs. 100k paired validation receipts (`joint_sampling_validation.json`), direct 100k `LF+tau` summary, and review closure logs.
+- [`paper/`](paper/):
+  - `manuscript_prd.tex`, `manuscript_prd.bib`, `manuscript_prd.pdf`: Compiled 13-page REVTeX4-2 manuscript (6 main-text figures + 1 Appendix A validation figure).
+  - [`figures/`](paper/figures/): All 7 publication-audited vector PDF figures (`fig1_emulation_validation.pdf`–`fig7_10d_kpms_and_pk.pdf`) and [`figure_manifest.json`](paper/figures/figure_manifest.json).
+  - `scripts/` & `qa/`: Reproducible figure-generation scripts, QA audit suite (`7/7 PASS`), and posterior summary JSONs.
+- [`emulator/`](emulator/): Merged 10D neural & multi-fidelity `21cmFAST` emulation package (`src/`, `scripts/`, `configs/`, `contracts/`, `tests/`, `tools/`, `docs/`, `pyproject.toml`), including `PSX-emu v1.0`, `psx_8seed_ft`, and frozen SHA-256 simulation contracts (`ps_xhi_fullbox_v1`, `N_THREADS=16`).
+- [`scripts/`](scripts/) & [`validation/`](validation/): UV-LF attribution grids (`a2`), stratified posterior direct-simulation validation receipts (`a3`), and MCMC validation summaries.
 
 ## Build Instructions
 
 ```bash
 cd paper
-latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript_prd.tex
+pdflatex -interaction=nonstopmode -halt-on-error manuscript_prd.tex
+bibtex manuscript_prd
+pdflatex -interaction=nonstopmode -halt-on-error manuscript_prd.tex
+pdflatex -interaction=nonstopmode -halt-on-error manuscript_prd.tex
 ```
 
-## Synced Venues
+## Related Repositories
 
-- **Track A GitHub (this repo)**: `https://github.com/HainaHuang729/early-galaxies-reionization-bt`
-- **Track A Overleaf**: `https://www.overleaf.com/project/65bb0b5b88b6a217ce396530`
-- **Track B Emulator & Methods Repo**: `https://github.com/HainaHuang729/21cm-reionization-emulator`
-- **Interactive 3D/2D/1D Atlas Portal**: `https://github.com/HainaHuang729/21cm-reionization-3d`
+- **Unified Physics, Emulator & Manuscript (this repo)**: https://github.com/HainaHuang729/early-galaxies-reionization-bt
+- **Overleaf Working Project**: https://www.overleaf.com/project/65bb0b5b88b6a217ce396530
+- **Interactive 3D Reionization Volumes**: https://github.com/HainaHuang729/21cm-reionization-3d
+- **55-Run Five-Field Cosmic Dawn Atlas (13,920 slices)**: https://github.com/HainaHuang729/21cm-cosmic-dawn-atlas
+- **Archived Standalone Emulator Repo (legacy provenance)**: https://github.com/HainaHuang729/21cm-reionization-emulator

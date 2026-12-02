@@ -4,7 +4,7 @@
 Authors: Haina Huang ([ORCID 0009-0004-4765-0358](https://orcid.org/0009-0004-4765-0358)), Tsang Keung Chan ([ORCID 0000-0003-2544-054X](https://orcid.org/0000-0003-2544-054X))  
 Department of Physics, The Chinese University of Hong Kong
 
-This repository unifies the physical inference analysis (`early-galaxies-reionization-bt`) and the ten-dimensional neural emulation codebase previously maintained in `21cm-reionization-emulator` (now archived). It accompanies our 13-page REVTeX4-2 (`aps,prd`) manuscript combining HST/JWST UV luminosity functions, global reionization bounds, a 55-run high-resolution ($768^3/256^3$) five-field cosmic-dawn atlas, and full 10D HERA-272 Bayesian forecasts across $k_p \in [1, 30]\,h\,\mathrm{Mpc}^{-1}$ and $m_s \in [0.5, 4.0]$.
+This repository (`small-scale-power-21cm`) unifies the physical inference analysis previously under `early-galaxies-reionization-bt` and the ten-dimensional neural emulation codebase previously maintained in `21cm-reionization-emulator` (now archived). It accompanies our 13-page REVTeX4-2 (`aps,prd`) manuscript combining HST/JWST UV luminosity functions, global reionization bounds, a 55-run high-resolution ($768^3/256^3$) five-field cosmic-dawn atlas, and full 10D HERA-272 Bayesian forecasts across $k_p \in [1, 30]\,h\,\mathrm{Mpc}^{-1}$ and $m_s \in [0.5, 4.0]$.
 
 ## Repository Layout
 
@@ -27,7 +27,7 @@ pdflatex -interaction=nonstopmode -halt-on-error manuscript_prd.tex
 
 ## Related Repositories
 
-- **Unified Physics, Emulator & Manuscript (this repo)**: https://github.com/HainaHuang729/early-galaxies-reionization-bt
+- **Unified Physics, Emulator & Manuscript (this repo)**: https://github.com/HainaHuang729/small-scale-power-21cm
 - **Overleaf Working Project**: https://www.overleaf.com/project/65bb0b5b88b6a217ce396530
 - **Interactive 3D Reionization Volumes**: https://github.com/HainaHuang729/21cm-reionization-3d
 - **55-Run Five-Field Cosmic Dawn Atlas (13,920 slices)**: https://github.com/HainaHuang729/21cm-cosmic-dawn-atlas

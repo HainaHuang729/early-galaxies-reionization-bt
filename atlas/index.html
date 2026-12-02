@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="description" content="Interactive 21cmFAST parameter and 2D spatial-slice atlas comparing 55 broken-power-law (BPL) and 32 power-law (PL) simulations across lightcones, UV luminosity functions, and ionization histories.">
+  <meta name="author" content="Haina Huang">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="21cm Cosmic Dawn Atlas — Precomputed Parameter &amp; 2D Slice Explorer">
+  <meta property="og:description" content="Explore 55 exact BPL and 32 matched PL 21cmFAST simulations: brightness-temperature lightcones, HST/JWST UV luminosity functions, ionization histories, and 5-field 2D slices.">
+  <meta property="og:url" content="https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/">
+  <meta property="og:image" content="https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/emulator/figures/fig5_ps_estimator_and_fullbox.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","Dataset"],"name":"21cm Cosmic Dawn Parameter & 2D Slice Atlas","description":"Precomputed 21cmFAST simulations in 250 cMpc boxes comparing broken-power-law (BPL) and standard power-law (PL) primordial spectra.","url":"https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/","applicationCategory":"ScientificVisualization","creator":{"@type":"Person","name":"Haina Huang","url":"https://formless-observatory.wuxiangguan.workers.dev/"},"sameAs":["https://github.com/HainaHuang729/21cm-cosmic-dawn-atlas","https://formless-observatory.wuxiangguan.workers.dev/research/21cmfast-parameter-atlas"]}</script>
+  <title>21cmFAST Precomputed Parameter Atlas</title>
+  <link rel="stylesheet" href="unified-shell.css?v=20261127">
+  <link rel="stylesheet" href="styles.css?v=lf-bestfit-1&amp;layout=right-pl-1&amp;dock=compact-1">
+<script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("is-embedded");</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="site-brand" href="#top" aria-label="21 cm Signal Atlas home" data-i18n-aria-label="home"><span class="site-brand-mark">21</span><span class="site-brand-text" data-i18n="identity">COSMIC DAWN</span></a>
+    <nav class="site-nav" aria-label="21cm 统一视图">
+      <a href="./index.html" aria-current="page" data-i18n="controls">演化与切片</a>
+      <a href="./portal/cavity.html">3D 体数据</a>
+      <a href="./emulator/index.html">模拟器与后验</a>
+    </nav>
+    <div class="site-actions">
+      <a class="site-home-link" href="https://formless-observatory.wuxiangguan.workers.dev/research/21cmfast-parameter-atlas">无相观 ↗</a>
+      <div class="site-lang" role="group" aria-label="Interface language" data-i18n-aria-label="language">
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-language="zh" lang="zh-CN" aria-label="中文" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="mission-hero compact-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="hero-top-row">
+        <h1 id="hero-title"><span data-i18n="heroCosmic">21 cm</span> <span data-i18n="heroSignal">Signal</span> <span data-i18n="heroAtlas">Atlas</span></h1>
+        <div class="compact-telemetry">
+          <div id="data-state" class="server-state"><i></i><span>Loading results</span></div>
+          <div id="run-badge" class="run-badge idle">LOADING</div>
+        </div>
+      </div>
+      <p class="hero-intro" data-i18n="heroIntro">Interactive view of precomputed 21cmFAST simulations: lightcone evolution, UV luminosity functions, ionization history, and 2D spatial slices (250 cMpc · <strong id="hero-run-count">55</strong> models).</p>
+    </div>
+  </section>
+
+  <main class="dashboard-shell">
+    <section id="lightcone-section" class="chart-card lightcone-card system-module reveal" aria-labelledby="lightcone-title">
+      <div class="chart-heading">
+        <div><span class="section-index">02</span><div><h2 id="lightcone-title" data-i18n="lightconeTitle">Brightness-temperature lightcone</h2><p data-i18n="lightconeSubtitle">FULL REDSHIFT EVOLUTION · HIGH z → LOW z</p></div></div>
+        <div class="colorbar-inline"><span>−150 mK</span><i class="palette eor-palette" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>+30 mK</span></div>
+      </div>
+      <div class="lightcone-frame"><canvas id="lightcone-chart"></canvas></div>
+    </section>
+
+    <section id="analysis-section" class="analysis-grid reveal" aria-label="UV luminosity function and auxiliary statistics" data-i18n-aria-label="analysisDescription">
+      <article id="main-map-card" class="chart-card lf-main-card">
+        <div class="chart-heading">
+          <div><span class="section-index">03</span><div><h2 data-i18n="lfTitle">UV Luminosity Function</h2><p data-i18n="lfSubtitle">MODEL–OBSERVATION COMPARISON · BPL / MATCHED PL</p></div></div>
+          <button id="main-fullscreen" class="icon-button" type="button" title="View UV LF in fullscreen">Fullscreen</button>
+        </div>
+        <div class="lf-main-toolbar">
+          <strong data-i18n="lfSharedAxes">FOUR REDSHIFTS / MUV &gt; −20</strong>
+          <div class="curve-key main-curve-key"><i class="current-curve"></i><span data-current-model>BPL</span><i class="pl-curve"></i><span>PL</span><i class="hst-point"></i><span>HST</span><i class="jwst-point"></i><span>JWST</span></div>
+        </div>
+        <div id="lf-chart" class="lf-panel-grid">
+          <div class="lf-panel"><canvas id="lf-chart-6" aria-label="UV luminosity function at z = 6"></canvas></div>
+          <div class="lf-panel"><canvas id="lf-chart-7" aria-label="UV luminosity function at z = 7"></canvas></div>
+          <div class="lf-panel"><canvas id="lf-chart-8" aria-label="UV luminosity function at z = 8"></canvas></div>
+          <div class="lf-panel"><canvas id="lf-chart-10" aria-label="UV luminosity function at z = 10"></canvas></div>
+        </div>
+        <div class="lf-source-note" data-i18n="lfMassNote">Dotted vertical line: UV magnitude of a 10¹⁰ M☉ halo at this redshift and model parameters. Matched BPL/PL mass–UV markers coincide.</div>
+        <div class="lf-source-note"><a id="lf-mass-response-link" href="lf-mass-response.html" data-i18n="lfMassResponse">10¹⁰ M☉ → UV · Parameter-response charts ↗</a></div>
+        <div class="lf-source-note" data-i18n="lfSource">HST: Bouwens+21, Oesch+18 · JWST: Bouwens+23, Donnan+24 · ▽ denotes upper limits</div>
+      </article>
+
+      <div class="aux-stack">
+        <article class="chart-card aux-card global-card">
+          <div class="chart-heading small-heading">
+            <div><span class="section-index">04A</span><div><h2 data-i18n="globalTitle">Global Mean Brightness Temperature</h2><p>δT<sub>b</sub>(z) · <span data-current-model>BPL</span> / <span data-i18n="matchedPL">MATCHED PL</span></p></div></div>
+          </div>
+          <div class="curve-key"><i class="current-curve"></i><span data-current-model>BPL</span><i class="pl-curve"></i><span>PL</span></div>
+          <div class="aux-canvas"><canvas id="global-chart"></canvas></div>
+        </article>
+
+        <article class="chart-card aux-card ionization-card">
+          <div class="chart-heading small-heading">
+            <div><span class="section-index">04B</span><div><h2 data-i18n="historyTitle">Reionization History</h2><p>ξ(z) = 1 − ⟨x<sub>HI</sub>⟩ · <span data-i18n="thomson">THOMSON</span> τ<sub>e</sub></p></div></div>
+          </div>
+          <div class="curve-key"><i class="current-curve"></i><span data-current-model>BPL</span><i class="pl-curve"></i><span>PL</span></div>
+          <div class="aux-canvas ionization-canvas"><canvas id="ionization-history-chart"></canvas></div>
+          <div class="tau-inline">
+            <span><small>τ<sub>e</sub> <span data-current-model>BPL</span></small><strong id="tau-current">—</strong></span>
+            <span><small>τ<sub>e</sub> PL</small><strong id="tau-pl">—</strong></span>
+            <span><small>Δτ</small><strong id="tau-difference">—</strong></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="fields-section" class="slice-section system-module reveal" aria-labelledby="slice-title">
+      <div class="section-heading">
+        <div><span class="section-index">05</span><div><h2 id="slice-title" data-i18n="sliceTitle">Five Spatial-field Slices</h2><p data-i18n="sliceSubtitle">BPL ROW · MATCHED PL ROW</p></div></div>
+        <div class="slice-actions">
+          <span id="thumbnail-redshift">z = —</span>
+        </div>
+      </div>
+      <div class="redshift-toolbar slice-redshift-toolbar">
+        <button id="slice-play" class="play-button" type="button">Play</button>
+        <label for="slice-redshift"><span data-i18n="redshift">REDSHIFT</span><strong id="slice-redshift-value">z = —</strong></label>
+        <input id="slice-redshift" type="range" min="0" max="31" step="1" value="0" aria-label="Slice redshift" data-i18n-aria-label="sliceRedshift">
+        <span class="time-direction" data-i18n="timeDirection">earlier → later</span>
+      </div>
+      <div class="slice-model-row bpl-slice-row">
+        <div class="slice-model-label"><strong data-current-model>BPL</strong><span data-i18n="bplDescription">Current broken-power-law model</span></div>
+        <div class="slice-grid">
+        <article class="slice-thumb" data-field="brightness">
+          <span><strong>brightness_temp</strong><small data-i18n="brightnessDescription">21 cm brightness temperature</small></span>
+          <div class="slice-frame"><canvas id="brightness-slice"></canvas></div>
+          <output id="slice-brightness-range">—</output>
+        </article>
+        <article class="slice-thumb" data-field="density">
+          <span><strong>density</strong><small data-i18n="densityDescription">Density contrast δ</small></span>
+          <div class="slice-frame"><canvas id="density-slice"></canvas></div>
+          <output id="slice-density-range">—</output>
+        </article>
+        <article class="slice-thumb" data-field="ionized">
+          <span><strong>x_HII</strong><small data-i18n="ionizationDescription">Ionized hydrogen fraction</small></span>
+          <div class="slice-frame"><canvas id="ionization-slice"></canvas></div>
+          <output id="slice-ionization-range">—</output>
+        </article>
+        <article class="slice-thumb" data-field="spin">
+          <span><strong>Ts_box</strong><small data-i18n="spinDescription">Spin temperature · log</small></span>
+          <div class="slice-frame"><canvas id="spin-temperature-slice"></canvas></div>
+          <output id="slice-spin-temperature-range">—</output>
+        </article>
+        <article class="slice-thumb" data-field="kinetic">
+          <span><strong>Tk_box</strong><small data-i18n="kineticDescription">Gas kinetic temperature · log</small></span>
+          <div class="slice-frame"><canvas id="kinetic-temperature-slice"></canvas></div>
+          <output id="slice-kinetic-temperature-range">—</output>
+        </article>
+        </div>
+      </div>
+      <div class="slice-model-row pl-slice-row">
+        <div class="slice-model-label"><strong data-i18n="plLabel">Matched PL</strong><span data-i18n="plDescription">Standard power law with identical astrophysical parameters · 32 redshifts · 256 × 256 slices</span></div>
+        <div class="slice-grid">
+        <article class="slice-thumb" data-pl-field="brightness">
+          <span><strong>brightness_temp</strong><small data-i18n="brightnessDescription">21 cm brightness temperature</small></span>
+          <div class="slice-frame"><canvas id="pl-brightness-slice"></canvas></div>
+          <output id="pl-slice-brightness-range">Loading…</output>
+        </article>
+        <article class="slice-thumb" data-pl-field="density">
+          <span><strong>density</strong><small data-i18n="densityDescription">Density contrast δ</small></span>
+          <div class="slice-frame"><canvas id="pl-density-slice"></canvas></div>
+          <output id="pl-slice-density-range">Loading…</output>
+        </article>
+        <article class="slice-thumb" data-pl-field="ionized">
+          <span><strong>x_HII</strong><small data-i18n="ionizationDescription">Ionized hydrogen fraction</small></span>
+          <div class="slice-frame"><canvas id="pl-ionization-slice"></canvas></div>
+          <output id="pl-slice-ionization-range">Loading…</output>
+        </article>
+        <article class="slice-thumb" data-pl-field="spin">
+          <span><strong>Ts_box</strong><small data-i18n="spinDescription">Spin temperature · log</small></span>
+          <div class="slice-frame"><canvas id="pl-spin-temperature-slice"></canvas></div>
+          <output id="pl-slice-spin-temperature-range">Loading…</output>
+        </article>
+        <article class="slice-thumb" data-pl-field="kinetic">
+          <span><strong>Tk_box</strong><small data-i18n="kineticDescription">Gas kinetic temperature · log</small></span>
+          <div class="slice-frame"><canvas id="pl-kinetic-temperature-slice"></canvas></div>
+          <output id="pl-slice-kinetic-temperature-range">Loading…</output>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cosmic-footer">
+    <span class="footer-archive" data-i18n="footerArchive">ARCHIVE / 21CM–A</span>
+    <div class="footer-register"><span data-i18n="archive">ARCHIVE / STATIC DATASET</span><span data-i18n="readOnly">TRANSFER / READ ONLY</span></div>
+    <p class="footer-statement"><span data-i18n="firstLight">FROM FIRST LIGHT</span><span data-i18n="reionization">TO REIONIZATION.</span></p>
+    <div class="footer-metadata">
+      <span id="footer-count">Loading simulation manifest…</span>
+      <span>HII_DIM / 256</span>
+      <span data-i18n="box">BOX / 250 cMpc</span>
+      <span>LF / HST + JWST</span>
+      <a href="#top" data-i18n="returnTop">Return to index ↑</a>
+    </div>
+    <p class="footer-note" data-i18n="footerNote">Exact 21cmFAST outputs · no browser-side simulation · LF references: Bouwens et al. 2021/2023, Oesch et al. 2018, Donnan et al. 2024</p>
+  </footer>
+  <section id="parameters-section" class="parameter-zone system-module" aria-labelledby="parameter-title">
+    <div class="section-heading compact-heading">
+      <div><span class="section-index">01</span><div><h2 id="parameter-title" data-i18n="parameters">Model Parameters</h2><p data-i18n="parameterSubtitle">10 PARAMETERS · EXACT PRECOMPUTED RUNS</p></div></div>
+      <div class="parameter-actions"><button id="reset-button" class="text-button" type="button" data-i18n="resetShort" data-i18n-title="reset" data-i18n-aria-label="reset">Reset</button><button id="parameter-toggle" class="text-button" type="button" aria-controls="parameter-content" aria-expanded="true">Collapse</button></div>
+    </div>
+    <div id="parameter-content">
+      <p id="parameter-mode-note" class="parameter-mode-note"></p>
+      <div id="parameter-list" class="parameter-list" aria-label="Model parameter controls" data-i18n-aria-label="parameterControls"></div>
+      <div class="run-strip">
+        <div id="status-card" class="status-card active" role="status" aria-live="polite">
+          <i aria-hidden="true"></i>
+          <span><strong id="status-title">Loading precomputed result</strong><small id="status-message">This page never starts a new 21cmFAST calculation.</small></span>
+        </div>
+        <div id="selection-detail" class="selection-detail">Loading design metadata…</div>
+        <div class="metrics" aria-label="Current model summary" data-i18n-aria-label="summary">
+          <span><small data-i18n="trough">Absorption-trough z</small><strong id="metric-z">—</strong></span>
+          <span><small><span data-i18n="minimum">Minimum</span> δT<sub>b</sub></small><strong id="metric-temp">—</strong></span>
+          <span><small>k<sub>p</sub></small><strong id="metric-kp">—</strong></span>
+          <span><small>m<sub>s</sub></small><strong id="metric-ms">—</strong></span>
+          <span><small data-i18n="runtime">Runtime</small><strong id="metric-time">—</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="i18n.js?v=joint-20260928-pooled&amp;cache=20261014&amp;layout=right-pl-1&amp;jointstyle=1&amp;archive=park-pl-merged-1&amp;lfmass=20260923&amp;response=1&amp;theme=atlas1"></script>
+  <script src="lf-mass.js?v=20260923"></script>
+  <script src="app.js?v=unified-20261127"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="WebGL 3D volume explorer of 85 validated 21cmFAST PL and BT reionization snapshots across neutral hydrogen (xH), 128³ density contrast, and 21 cm brightness temperature.">
+  <meta name="author" content="Haina Huang">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/portal/cavity.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="21 cm 3D Glow Volume Explorer — Cosmic Dawn Atlas">
+  <meta property="og:description" content="Interactive 3D WebGL reionization volume renderer publishing 85 validated PL &amp; BT frames for xH, 128³ density, and brightness temperature.">
+  <meta property="og:url" content="https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/portal/cavity.html">
+  <meta property="og:image" content="https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/emulator/figures/fig5_ps_estimator_and_fullbox.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5f0">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"21 cm 3D Glow Volume Explorer","description":"WebGL 3D volume visualization across 85 validated PL and BT 21cmFAST snapshots (xH, 128^3 density, brightness temperature).","url":"https://hainahuang729.github.io/21cm-cosmic-dawn-atlas/portal/cavity.html","applicationCategory":"ScientificVisualization","creator":{"@type":"Person","name":"Haina Huang","url":"https://formless-observatory.wuxiangguan.workers.dev/"}}</script>
+  <meta name="color-scheme" content="light"><title>21 cm 三维体数据 — 宇宙黎明可视化</title>
+  <link rel="preload" href="./assets/fonts/jost-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../unified-shell.css?v=20261127">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./cavity.css?v=unified-20261127">
+  <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("is-embedded");</script>
+</head>
+<body class="cavity-page controls-collapsed">
+  <header class="site-header">
+    <a class="site-brand" href="../index.html"><span class="site-brand-mark">21</span><span class="site-brand-text">COSMIC DAWN</span></a>
+    <nav class="site-nav" aria-label="21cm 统一视图">
+      <a href="../index.html">演化与切片</a>
+      <a href="./cavity.html" aria-current="page">3D 体数据</a>
+      <a href="../emulator/index.html">模拟器与后验</a>
+    </nav>
+    <div class="site-actions">
+      <a class="site-home-link" href="https://formless-observatory.wuxiangguan.workers.dev/research/21cmfast-parameter-atlas">无相观 ↗</a>
+    </div>
+  </header>
+  <header class="sample-header">
+    <div class="sample-heading"><h1 id="sample-title">再电离的空腔</h1><p id="sample-subtitle">真实中性氢场 · 辉光与剖切</p></div>
+    <label class="sample-model">模型<select id="sample-model" aria-label="三维模型" disabled><option value="pl">PL · 250 cMpc</option><option value="bt">BT · 250 cMpc</option></select></label>
+    <nav class="field-switch" aria-label="三维物理量"><button data-field="xH" aria-pressed="true" disabled>中性氢</button><button data-field="density" aria-pressed="false" disabled>密度</button><button data-field="brightness_temperature" aria-pressed="false" disabled>亮温</button></nav>
+  </header>
+  <main class="sample-main">
+    <section class="sample-workspace" aria-label="三维物理场">
+      <div class="sample-stage">
+        <canvas id="sample-volume" tabindex="0" aria-label="真实中性氢等值界面；拖动或方向键旋转，加减键缩放，Home 重置"></canvas>
+        <div class="sample-toolbar">
+          <div class="sample-time"><span>REDSHIFT <i>z</i></span><strong id="sample-z">—</strong></div>
+          <div class="sample-observation"><span id="sample-source">PL · 250 cMpc · 64³</span><p><span id="sample-mean-title">全盒平均 xH</span><b id="sample-mean">—</b></p><span id="surface-label">xH = 0.50 界面</span></div>
+          <button class="sample-fullscreen" id="sample-fullscreen" aria-label="全屏查看三维画面" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="fullscreen-enter" d="M3 8V3h5m8 0h5v5M21 16v5h-5M8 21H3v-5"/><path class="fullscreen-exit" d="M8 3v5H3m13-5v5h5M21 16h-5v5M8 21v-5H3"/></svg><span id="sample-fullscreen-label">全屏</span></button>
+        </div>
+        <div class="sample-loading" id="sample-loading" role="status">正在校验真实数据…</div>
+        <p class="sample-empty" id="sample-empty" hidden></p>
+        <div class="sample-gap" id="sample-gap" role="status" hidden><span>数据审核缺口</span><h2 id="sample-gap-title">本红移亮温暂缓发布</h2><p id="sample-gap-detail"></p><div><button id="sample-gap-back">上一有效帧</button><button id="sample-gap-forward">下一有效段</button></div></div>
+        <div class="sample-stage-bottom">
+          <div class="sample-stage-meta">
+            <div class="material-key" id="material-key"><span><i></i><b id="material-interface">界面辉光</b></span><span><i></i><b id="material-cut">暖色剖切边缘</b></span></div>
+            <div class="sample-camera" id="sample-camera" role="group" aria-label="密度取景" hidden><button data-framing="whole" aria-pressed="true">全盒</button><button data-framing="detail" aria-pressed="false">近看</button></div>
+            <span class="sample-gesture">拖动旋转 · 滚轮缩放</span>
+          </div>
+          <div class="sample-timeline" aria-label="红移播放控制">
+            <div class="timeline-transport"><button id="sample-previous" aria-label="上一帧" disabled>←</button><button id="sample-play" aria-pressed="false" disabled>播放</button><button id="sample-next" aria-label="下一帧" disabled>→</button></div>
+            <label class="redshift-control">红移演化 <output id="sample-redshift-value">—</output><span class="redshift-track"><span id="sample-quality-band" aria-hidden="true"></span><input id="sample-redshift" aria-label="红移快照" type="range" min="0" max="1" step="1" value="0" disabled></span><span class="redshift-limits"><span id="sample-redshift-start">—</span><span id="sample-gap-key" hidden>红色段待审核</span><span id="sample-redshift-end">—</span></span></label>
+            <label class="playback-speed">帧间隔<select id="sample-speed" aria-label="播放间隔"><option value="60">0.06 秒</option><option value="120" selected>0.12 秒</option><option value="250">0.25 秒</option><option value="600">0.6 秒</option><option value="1200">1.2 秒</option></select></label>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div hidden><p id="sample-explainer"></p><p id="sample-convention"></p><p id="sample-status" role="status">读取当前红移真实快照…</p></div>
+    <noscript><section style="max-width:760px;margin:24px auto;padding:16px;font-size:14px;line-height:1.7"><h2>21 cm 三维体数据可视化说明</h2><p>本页面交互式展示 250 cMpc 模拟盒中 85 帧经核验的 21cmFAST 标准幂律（PL）与小尺度蓝倾（BT）再电离快照，涵盖中性氢分数（xH）、128³ 密度对比场与 21 cm 亮温（δTb）。需启用 WebGL 与 JavaScript 以浏览实时三维剖切；也可访问 <a href="../index.html">演化与切片图谱</a> 或 <a href="../emulator/index.html">PSX-emu v1.0 模拟器可视化</a>。</p></section></noscript>
+  </main>
+  <footer class="sample-controls is-collapsed" id="sample-controls" aria-label="三维调参区">
+    <div class="sample-panel" id="sample-panel" hidden>
+    <div class="sample-parameters" id="sample-parameters" hidden>
+    <label><span id="sample-threshold-title">界面阈值 xH</span> <output id="sample-threshold-value">0.50</output><input id="sample-threshold" aria-label="界面阈值 xH" type="range" min="0.1" max="0.9" step="0.01" value="0.5"></label>
+    <label>剖开深度 <output id="sample-section-value">42%</output><input id="sample-section" aria-label="剖开深度" type="range" min="0" max="0.85" step="0.01" value="0.42"></label>
+    <label>柔和阴影 <output id="sample-shadow-value">0.80</output><input id="sample-shadow" aria-label="柔和阴影" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+    <label>光晕强度 <output id="sample-bloom-value">0.80</output><input id="sample-bloom" aria-label="光晕强度" type="range" min="0" max="1.5" step="0.05" value="0.8"></label>
+    <button class="sample-reset" id="sample-reset">重置视图</button>
+    <button class="sample-cache-retry" id="sample-cache-retry" hidden>重试数据预载</button>
+    </div>
+    </div>
+    <button class="sample-toggle" id="sample-toggle" aria-expanded="false" aria-controls="sample-panel" aria-label="展开参数区"><span id="sample-toggle-label">展开参数</span><span id="sample-toggle-mark" aria-hidden="true">+</span></button>
+  </footer>
+  <script type="module" src="./cavity.js?v=unified-20261127"></script>
+</body>
+</html>

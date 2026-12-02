@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <link rel="canonical" href="park-pl-comparison.html">
+  <title>Park / PL · Combined comparison</title>
+  <style>
+    :root { color-scheme: light; --ink: #181a19; --muted: #686b67; --line: #d6d7d2; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: #f7f7f3; font: 17px/1.75 Inter, Arial, system-ui, sans-serif; }
+    main { max-width: 1440px; margin: auto; padding: 24px 40px 64px; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #df5a2e; outline-offset: 4px; }
+    nav, footer { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    nav a:first-child { margin-right: auto; }
+    header { padding: 36px 0 16px; }
+    h1 { margin: 4px 0 14px; font-size: clamp(36px, 5vw, 64px); line-height: 1.1; letter-spacing: -.04em; }
+    h2 { margin: 0 0 20px; font-size: clamp(24px, 3vw, 34px); line-height: 1.3; }
+    .technical { margin: 0 0 18px; font: 12px/1.6 monospace; letter-spacing: .1em; }
+    .muted, figcaption { color: var(--muted); }
+    .status { padding: 16px 22px; border-left: 3px solid #df5a2e; background: #eeeee6; }
+    section { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+    figure { margin: 0; }
+    figure > a { display: block; background: white; cursor: zoom-in; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 16px; font-size: 15px; }
+    .park { color: #b84b3e; } .pl { color: #2878b5; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; margin-bottom: 12px; color: var(--muted); }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { font-weight: 600; }
+    footer { border-top: 1px solid var(--line); border-bottom: 0; margin-top: 40px; }
+    @media (max-width: 640px) { main { padding: 18px 20px 40px; } header { padding-top: 28px; } th, td { padding: 10px 12px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Comparison navigation">
+    <a href="index.html#mcmc-section">← Back to MCMC archive</a>
+    <a href="#comparison">Combined figure</a>
+    <a href="#parameters">Parameter summary</a>
+  </nav>
+  <header>
+    <p class="technical">LF ONLY / PARK + PL / MUV &gt; −20</p>
+    <h1>Park / PL · Combined comparison</h1>
+    <p>The latest two-model overlay combines the four-parameter corner plot and best-fit luminosity functions in one figure.</p>
+    <p><span class="park">Red solid: PL with Park settings</span>; <span class="pl">Blue dashed: PL with the current HST+JWST data and MUV &gt; −20</span>. Both use PL cosmology and are normalized separately. This is not a BPL–PL comparison.</p>
+    <p class="muted">Park uses 27 HST points at z = 6, 7, 8, 10; the current PL analysis uses 34 HST+JWST points at z = 6, 7, 8, 9, 10. The Mturn and t★ priors also differ, so differences cannot be attributed solely to the observational data.</p>
+    <aside class="status" role="note">Park: 15000 stored steps; current PL: 30000 stored steps. Each uses 32 walkers × 2 ensembles. Neither has passed the convergence checks (maximum R̂ ≈ 2.07 for Park and ≈ 2.15 for PL). These are exploratory sampling results, not final parameter constraints. Snapshot: 2026-09-18.</aside>
+  </header>
+  <section id="comparison" aria-labelledby="comparison-title">
+    <h2 id="comparison-title">Corner + best-fit LF</h2>
+    <figure>
+      <a href="web_data/park_pl_comparison/park_vs_pl_muv20.png?v=a431def24d62" target="_blank" rel="noopener" title="Open the full-resolution combined figure">
+        <img src="web_data/park_pl_comparison/park_vs_pl_muv20.png?v=a431def24d62" width="2080" height="2080" alt="Overlaid Park and current MUV > −20 PL corner plot with best-fit LF at z = 6, 7, 8, 10">
+      </a>
+      <figcaption>FIG / 01 · The LF panels show z = 6, 7, 8, 10. Each model’s curves use its maximum-LF-likelihood sample. Shared HST points are plotted once; z = 10 includes both HST and JWST data. The PL fit also includes z = 9; all curves and observations are available in the data download.</figcaption>
+    </figure>
+  </section>
+  <section id="parameters" aria-labelledby="parameters-title">
+    <h2 id="parameters-title">Parameter summary</h2>
+    <div class="scroll" role="region" aria-label="Park and PL parameter table" tabindex="0">
+      <table>
+        <caption>Best-sample values belong to the same maximum-LF-likelihood parameter set. Medians and 16%–84% ranges are marginal sample quantiles.</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Parameter</th><th scope="col">Best sample</th><th scope="col">Median</th><th scope="col">16%–84%</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Park</th><td>log₁₀ f★,10</td><td>-1.2266</td><td>-1.2403</td><td>-1.7194 – -1.0205</td></tr>
+<tr><th scope="row">Park</th><td>t★</td><td>0.5451</td><td>0.5012</td><td>0.1564 – 0.8406</td></tr>
+<tr><th scope="row">Park</th><td>α★</td><td>0.5161</td><td>0.4971</td><td>0.4293 – 0.5660</td></tr>
+<tr><th scope="row">Park</th><td>log₁₀(Mturn/M☉)</td><td>8.0159</td><td>8.6027</td><td>8.1900 – 9.0644</td></tr>
+<tr><th scope="row">PL</th><td>log₁₀ f★,10</td><td>-1.0491</td><td>-1.2163</td><td>-1.6917 – -0.9920</td></tr>
+<tr><th scope="row">PL</th><td>t★</td><td>0.7585</td><td>0.4942</td><td>0.1549 – 0.8381</td></tr>
+<tr><th scope="row">PL</th><td>α★</td><td>0.5451</td><td>0.5345</td><td>0.4728 – 0.5993</td></tr>
+<tr><th scope="row">PL</th><td>log₁₀(Mturn/M☉)</td><td>8.4573</td><td>8.6356</td><td>8.2057 – 9.0969</td></tr>
+</tbody>
+      </table>
+    </div>
+  </section>
+  <footer>
+    <a href="web_data/park_pl_comparison/index.json">Download complete curves, parameters and diagnostics for both models ↗</a>
+    <a href="index.html#mcmc-section">Back to MCMC archive</a>
+  </footer>
+</main>
+</body>
+</html>
